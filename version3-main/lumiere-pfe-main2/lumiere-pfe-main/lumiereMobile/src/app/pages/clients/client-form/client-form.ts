@@ -7,7 +7,7 @@ import {
   IonSelect, IonSelectOption, IonCheckbox, ToastController
 } from '@ionic/angular/standalone';
 import { NavController } from '@ionic/angular';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ClientService } from '../../../services/client.service';
 import { Client } from '../../../models/client.model';
 import { addIcons } from 'ionicons';
@@ -65,7 +65,7 @@ export class ClientForm implements OnInit {
   }
 
   ngOnInit() {
-    this.route.paramMap.subscribe((params: any) => {
+    this.route.paramMap.subscribe((params: ParamMap) => {
       if (params.has('id')) {
         this.isEditMode = true;
         this.clientCode = +params.get('id')!;
@@ -78,8 +78,8 @@ export class ClientForm implements OnInit {
 
   loadClient(id: number) {
     this.clientService.getById(id).subscribe({
-      next: (data) => this.client = data,
-      error: () => this.showToast('Erreur lors du chargement du client', 'danger')
+      next: (data: any) => this.client = data,
+      error: (err: any) => console.error('Error loading client:', err)
     });
   }
 
@@ -95,7 +95,10 @@ export class ClientForm implements OnInit {
           this.showToast('Client mis à jour avec succès', 'success');
           this.navCtrl.back();
         },
-        error: () => this.showToast('Erreur lors de la mise à jour', 'danger')
+        error: (err: any) => {
+          console.error('Error updating client:', err);
+          this.showToast('Erreur lors de la mise à jour', 'danger');
+        }
       });
     } else {
       this.clientService.create(this.client).subscribe({
@@ -103,7 +106,10 @@ export class ClientForm implements OnInit {
           this.showToast('Client créé avec succès', 'success');
           this.navCtrl.back();
         },
-        error: () => this.showToast('Erreur lors de la création', 'danger')
+        error: (err: any) => {
+          console.error('Error creating client:', err);
+          this.showToast('Erreur lors de la création', 'danger');
+        }
       });
     }
   }

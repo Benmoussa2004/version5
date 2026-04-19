@@ -23,7 +23,7 @@ export class AuthService {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/authenticate`, data)
       .pipe(
-        tap(res => {
+        tap((res: AuthResponse) => {
           localStorage.setItem('token', res.token);
         })
       );

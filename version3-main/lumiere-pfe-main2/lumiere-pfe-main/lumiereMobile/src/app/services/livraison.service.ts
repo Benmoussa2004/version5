@@ -56,7 +56,7 @@ export class LivraisonService {
    */
   getLivraisonsEnCours(): Observable<LivraisonSimple[]> {
     return this.http.get<any>(this.API_URL, this.authHeaders()).pipe(
-      map(res => {
+      map((res: any) => {
         const ordres = Array.isArray(res) ? res : (res.content || []);
         const activeStatuses = ['NON_PLANIFIE', 'PLANIFIE', 'EN_COURS_DE_CHARGEMENT', 'CHARGE', 'EN_COURS_DE_LIVRAISON', 'EN_LIVRAISON'];
         return ordres.filter((o: any) => activeStatuses.includes(o.statut));
@@ -69,7 +69,7 @@ export class LivraisonService {
    */
   getLivraisonsTerminees(): Observable<LivraisonSimple[]> {
     return this.http.get<any>(this.API_URL, this.authHeaders()).pipe(
-      map(res => {
+      map((res: any) => {
         const ordres = Array.isArray(res) ? res : (res.content || []);
         return ordres.filter((o: any) => o.statut === 'LIVRE' || o.statut === 'FIN');
       })

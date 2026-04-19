@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import {
   IonContent,
   IonHeader,
-  IonToolbar,
   IonButton,
   IonIcon,
   IonFooter,
@@ -28,7 +27,6 @@ interface Message {
   imports: [
     IonContent,
     IonHeader,
-    IonToolbar,
     IonButton,
     IonIcon,
     IonFooter,

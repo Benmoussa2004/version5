@@ -70,6 +70,13 @@ public class OrdreController {
 		return ResponseEntity.ok(updatedOrdre);
 	}
 
+	// ✅ POST mettre à jour la position GPS (Webhook pour Tracker Matériel)
+	@PostMapping("/{id}/gps")
+	public ResponseEntity<Ordre> updateGpsPosition(@PathVariable(value = "id") Long id, @RequestBody com.example.demo.Entity.GpsCoordinates coords) {
+		Ordre updatedOrdre = ordreService.updateGpsPosition(id, coords.getLat(), coords.getLon());
+		return ResponseEntity.ok(updatedOrdre);
+	}
+
 	// ✅ DELETE un ordre
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteOrdre(@PathVariable(value = "id") Long id) {

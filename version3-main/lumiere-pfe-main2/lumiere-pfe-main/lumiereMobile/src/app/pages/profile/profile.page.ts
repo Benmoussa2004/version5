@@ -35,8 +35,7 @@ import { ToastService } from '../../services/toast.service'; // Assuming this pa
     IonIcon,
     IonButton,
     CommonModule,
-    FormsModule,
-    HttpClientModule
+    FormsModule
   ]
 })
 export class ProfilePage implements OnInit {
@@ -81,14 +80,14 @@ export class ProfilePage implements OnInit {
       next: (res: any) => {
         this.stats = res;
       },
-      error: (err) => console.error('Error loading stats:', err)
+      error: (err: any) => console.error('Error loading stats:', err)
     });
   }
 
   loadProfile() {
     this.loading = true;
     this.authService.getProfile().subscribe({
-      next: (user) => {
+      next: (user: any) => {
         this.user = user;
         this.loading = false;
       },

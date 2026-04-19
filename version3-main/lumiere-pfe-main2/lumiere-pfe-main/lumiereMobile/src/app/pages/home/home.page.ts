@@ -250,7 +250,7 @@ export class HomePage implements OnInit {
         this.user = res;
         console.log('✅ User profile loaded:', this.user);
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('❌ Error loading user:', err);
         if (err.status === 401 || err.status === 403) {
           this.navCtrl.navigateRoot(['/login']);
@@ -271,7 +271,7 @@ export class HomePage implements OnInit {
         this.isLoading = false;
         console.log('✅ Stats loaded:', this.stats);
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('❌ Error loading stats:', err);
         this.isLoading = false;
       }
@@ -295,7 +295,7 @@ export class HomePage implements OnInit {
         const data = Array.isArray(res) ? res : (res.content || []);
         this.mesDemandesRecentes = data.filter((d: any) => d.statut !== 'NON_CONFIRME');
       },
-      error: (err) => console.error('❌ Error loading demandes:', err)
+      error: (err: any) => console.error('❌ Error loading demandes:', err)
     });
   }
 
@@ -309,7 +309,7 @@ export class HomePage implements OnInit {
         this.mesDrafts = data.filter((d: any) => d.statut === 'NON_CONFIRME');
         console.log('✅ Drafts loaded:', this.mesDrafts.length);
       },
-      error: (err) => console.error('❌ Error loading drafts:', err)
+      error: (err: any) => console.error('❌ Error loading drafts:', err)
     });
   }
 
@@ -320,7 +320,7 @@ export class HomePage implements OnInit {
       next: (res: any) => {
         this.mesLivraisonsActives = Array.isArray(res) ? res : (res.content || []);
       },
-      error: (err) => console.error('❌ Error loading livraisons:', err)
+      error: (err: any) => console.error('❌ Error loading livraisons:', err)
     });
   }
 
@@ -331,7 +331,7 @@ export class HomePage implements OnInit {
         const clientSection = this.mainSections.find(s => s.id === 'clients');
         if (clientSection) clientSection.count = this.clientCount;
       },
-      error: (err) => console.error('❌ Error loading client count:', err)
+      error: (err: any) => console.error('❌ Error loading client count:', err)
     });
   }
 
